@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>Warung Kuningan — Nota Belanja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Beranda Warung Kuningan">
+      <span class="brand-mark">WK</span>
+      <span><strong>Warung Kuningan</strong><small>Kasir sederhana</small></span>
+    </a>
+    <div class="top-actions"><span class="open-status"><i></i> Toko buka</span><button class="icon-btn" id="settingsBtn" title="Pengaturan toko" aria-label="Pengaturan toko">⚙</button></div>
+  </header>
+  <main class="app-shell">
+    <section class="workspace">
+      <div class="page-heading"><div><p class="eyebrow">KASIR HARI INI</p><h1>Nota belanja</h1><p class="subheading">Pilih barang untuk mulai membuat nota baru.</p></div><div class="date-chip" id="todayDate"></div></div>
+      <div class="catalog-toolbar"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari nama produk…" autocomplete="off"><kbd>/</kbd></label><button class="add-product-btn" id="addProductBtn"><span>＋</span> Tambah produk</button></div>
+      <div class="category-row" id="categoryRow"></div>
+      <div class="product-grid" id="productGrid"></div>
+      <div class="empty-products hidden" id="emptyProducts"><span>⌕</span><strong>Produk tidak ditemukan</strong><p>Coba kata kunci atau kategori lain.</p></div>
+    </section>
+    <aside class="receipt-panel">
+      <div class="receipt-header"><div><p class="eyebrow">TRANSAKSI BARU</p><h2>Keranjang <span id="cartCount">0</span></h2></div><button class="text-btn" id="clearCartBtn">Kosongkan</button></div>
+      <div class="cart-list" id="cartList"><div class="cart-empty"><span class="basket-icon">▱</span><strong>Keranjang masih kosong</strong><p>Ketuk produk di sebelah kiri<br>untuk menambahkannya.</p></div></div>
+      <div class="receipt-bottom">
+        <div class="summary-line"><span>Subtotal</span><strong id="subtotalText">Rp0</strong></div>
+        <div class="discount-row"><span>Diskon</span><label class="discount-input"><span>Rp</span><input id="discountInput" type="number" min="0" placeholder="0"></label></div>
+        <div class="summary-total"><span>Total</span><strong id="totalText">Rp0</strong></div>
+        <div class="payment-field"><label for="paidInput">Uang diterima</label><label class="money-input"><span>Rp</span><input id="paidInput" type="number" min="0" placeholder="0"></label></div>
+        <div class="change-line"><span>Kembalian</span><strong id="changeText">Rp0</strong></div>
+        <button class="checkout-btn" id="checkoutBtn" disabled><span>⌑</span> Buat nota</button>
+        <div class="printer-row"><button class="printer-connect" id="connectPrinterBtn"><span class="bluetooth-icon">ᛒ</span><span id="printerLabel">Hubungkan printer Bluetooth</span></button><span class="paper-tag">58 mm</span></div>
+        <p class="printer-note" id="printerNote">Gunakan Chrome atau Edge di Android/desktop. Printer BLE harus mendukung Web Bluetooth.</p>
+      </div>
+    </aside>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <dialog id="productDialog" class="modal"><form id="productForm" method="dialog"><div class="modal-title"><div><p class="eyebrow">KATALOG TOKO</p><h2>Tambah produk</h2></div><button class="close-btn" type="button" data-close>×</button></div><label>Nama produk<input name="name" required maxlength="50" placeholder="Contoh: Kopi susu" autofocus></label><div class="form-pair"><label>Harga jual<input name="price" required type="number" min="1" placeholder="12000"></label><label>Kategori<input name="category" maxlength="24" placeholder="Minuman"></label></div><label>Emoji produk<input name="emoji" maxlength="4" placeholder="🧋"></label><div class="modal-actions"><button type="button" class="secondary-btn" data-close>Batal</button><button class="primary-btn" type="submit">Simpan produk</button></div></form></dialog>
+  <dialog id="settingsDialog" class="modal"><form id="settingsForm" method="dialog"><div class="modal-title"><div><p class="eyebrow">PENGATURAN</p><h2>Informasi toko</h2></div><button class="close-btn" type="button" data-close>×</button></div><label>Nama toko<input name="storeName" maxlength="40"></label><label>Pesan di nota<input name="footer" maxlength="60" placeholder="Terima kasih sudah berbelanja!"></label><div class="modal-actions"><button type="button" class="secondary-btn" data-close>Batal</button><button class="primary-btn" type="submit">Simpan</button></div></form></dialog>
+  <dialog id="receiptDialog" class="modal receipt-modal"><div class="modal-title"><div><p class="eyebrow">TRANSAKSI SELESAI</p><h2>Nota berhasil dibuat</h2></div><button class="close-btn" type="button" data-close>×</button></div><div id="receiptPreview" class="receipt-preview"></div><div class="modal-actions"><button class="secondary-btn" type="button" id="newSaleBtn">Transaksi baru</button><button class="primary-btn" type="button" id="printReceiptBtn">Cetak nota</button></div></dialog>
+  <div id="printArea" aria-hidden="true"></div>
+  <script src="app.js"></script>
+</body>
+</html>
